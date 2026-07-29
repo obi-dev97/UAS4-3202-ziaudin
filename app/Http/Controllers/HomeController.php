@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Event;
 use App\Models\Partner;
+use App\Models\Review;
 use Illuminate\Support\Facades\Schema;
 
 class HomeController extends Controller
@@ -33,8 +34,9 @@ class HomeController extends Controller
         // 4. Eksekusi query dan kirim data hasilnya ke template Blade
         $events = $query->get();
         $partners = Schema::hasTable('partners') ? Partner::latest()->get() : collect();
+        $reviews = Review::published()->with(['event.category'])->latest()->take(6)->get();
 
-        return view('welcome', compact('events', 'categories', 'partners'));
+        return view('welcome', compact('events', 'categories', 'partners', 'reviews'));
     }
 
 }

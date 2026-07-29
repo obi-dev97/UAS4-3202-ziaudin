@@ -32,15 +32,27 @@
             <span class="text-xl font-bold tracking-tight">AmikomEventHub</span>
         </div>
         <div class="hidden md:flex gap-8 font-medium">
-            <a href="#" class="text-indigo-600">Jelajahi</a>
-            <a href="#" class="hover:text-indigo-600 transition">Kategori</a>
-            <a href="#" class="hover:text-indigo-600 transition">Tentang Kami</a>
+            <a href="#explore" class="text-indigo-600">Jelajahi</a>
+            <a href="#events" class="hover:text-indigo-600 transition">Event Terdekat</a>
+            <a href="#reviews" class="hover:text-indigo-600 transition">Arsip & Ulasan</a>
         </div>
-        <!-- <div class="flex gap-3">
-            <button class="px-5 py-2.5 rounded-xl font-semibold hover:bg-slate-200 transition">Login</button>
-            <button
-                class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-semibold shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition">Daftar</button>
-        </div> -->
+        <div class="hidden md:flex gap-3 items-center">
+            @auth
+                @if(auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">Admin Dashboard</a>
+                @else
+                    <a href="{{ route('member.dashboard') }}" class="px-5 py-2.5 rounded-xl font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Halo, {{ auth()->user()->name }}</a>
+                @endif
+                <form action="{{ route(auth()->user()->role === 'admin' ? 'admin.logout' : 'member.logout') }}" method="POST" class="m-0">
+                    @csrf
+                    <button type="submit" class="px-5 py-2.5 rounded-xl font-semibold bg-rose-100 text-rose-800 hover:bg-rose-200 transition">Keluar</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="px-5 py-2.5 rounded-xl font-semibold text-indigo-700 border border-indigo-200 hover:bg-indigo-50 transition">Masuk Member</a>
+                <a href="{{ route('partner.home') }}" class="px-5 py-2.5 rounded-xl font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">Partner</a>
+                <a href="{{ route('admin.login') }}" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">Admin</a>
+            @endauth
+        </div>
     </nav>
 
     @yield('content')

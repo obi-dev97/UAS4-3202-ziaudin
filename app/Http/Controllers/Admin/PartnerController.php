@@ -19,6 +19,13 @@ class PartnerController extends Controller
         return view('admin.partners.index', compact('partners'));
     }
 
+    public function approve(Partner $partner)
+    {
+        $partner->update(['status' => 'approved']);
+
+        return redirect()->route('admin.partners.index')->with('success', 'Partner berhasil disetujui.');
+    }
+
     public function create()
     {
         return view('admin.partners.create');

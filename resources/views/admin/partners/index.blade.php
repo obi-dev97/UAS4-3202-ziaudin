@@ -22,8 +22,8 @@
                     <th class="px-8 py-4 w-16">ID</th>
                     <th class="px-8 py-4">Partner</th>
                     <th class="px-8 py-4">Logo</th>
+                    <th class="px-8 py-4">Status</th>
                     <th class="px-8 py-4">Dibuat</th>
-                    <th class="px-8 py-4">Terakhir Diubah</th>
                     <th class="px-8 py-4">Aksi</th>
                 </tr>
             </thead>
@@ -37,10 +37,24 @@
                         <td class="px-8 py-6">
                             <img src="{{ $partner->logo_url }}" alt="Logo {{ $partner->name }}" class="w-20 h-12 object-contain rounded-xl border border-slate-200">
                         </td>
-                        <td class="px-8 py-6 text-slate-500">{{ $partner->created_at->format('d M Y H:i') }}</td>
-                        <td class="px-8 py-6 text-slate-500">{{ $partner->updated_at->format('d M Y H:i') }}</td>
                         <td class="px-8 py-6">
-                            <div class="flex gap-2">
+                            @if($partner->status === 'approved')
+                                <span class="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-emerald-700 text-xs font-semibold">Disetujui</span>
+                            @elseif($partner->status === 'pending')
+                                <span class="inline-flex rounded-full bg-amber-100 px-3 py-1 text-amber-700 text-xs font-semibold">Menunggu</span>
+                            @else
+                                <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-slate-600 text-xs font-semibold">{{ ucfirst($partner->status) }}</span>
+                            @endif
+                        </td>
+                        <td class="px-8 py-6 text-slate-500">{{ $partner->created_at->format('d M Y H:i') }}</td>
+                        <td class="px-8 py-6">
+                            <div class="flex flex-wrap gap-2">
+                                @if($partner->status === 'pending')
+                                    <form action="{{ route('admin.partners.approve', $partner->id) }}" method="POST" class="inline">
+                                        @csrf
+                                        <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition">Setujui</button>
+                                    </form>
+                                @endif
                                 <a href="{{ route('admin.partners.edit', $partner->id) }}" class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl hover:bg-indigo-600 hover:text-white transition" title="Ubah partner">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>

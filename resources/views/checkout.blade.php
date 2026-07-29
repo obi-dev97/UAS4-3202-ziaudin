@@ -82,7 +82,7 @@
                         </div>
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">No.
-                                WhatsApp</label>
+                                Telepon</label>
                             <input type="tel" placeholder="08xxxxxxx"
                                 class="w-full px-5 py-4 bg-white border-2 border-slate-100 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-600 outline-none transition font-medium"
                                 required>
